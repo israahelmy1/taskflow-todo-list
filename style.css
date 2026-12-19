@@ -1,0 +1,699 @@
+/* =========================================================
+   TaskFlow - style.css
+   ملاحظة: كل الألوان والمسافات متخزنة في متغيرات (CSS Variables)
+   جوه :root عشان نغيرها من مكان واحد.
+   ========================================================= */
+
+/* ---------- 1) المتغيرات (Design Tokens) ---------- */
+:root {
+  /* الألوان الأساسية */
+  --bg: #faf9fc;               /* خلفية الصفحة */
+  --surface: #ffffff;          /* خلفية الكروت */
+  --border: #e4e4e7;           /* لون الحدود الخفيفة */
+  --border-strong: #d4d4d8;
+
+  --text: #18181b;             /* النص الرئيسي */
+  --text-muted: #52525b;       /* النص الثانوي */
+  --text-faint: #71717a;
+
+  --accent: #5b3df5;           /* اللون الأساسي (الأزرار والحالة النشطة) */
+  --accent-strong: #4f378b;    /* لون الـ hover */
+  --accent-soft: #f3effc;      /* خلفية فاتحة للعناصر النشطة */
+
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --warning: #b54708;
+  --warning-soft: #fffaeb;
+  --success: #067647;
+
+  /* الخطوط */
+  --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* الحواف والمسافات */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --sidebar-width: 260px;
+}
+
+/* ---------- 2) Reset بسيط ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, dl, dd, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* إخفاء العنصر بصريًا مع إبقائه متاحًا لقارئات الشاشة */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* حلقة الفوكس واضحة للكيبورد */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 3) التخطيط العام ---------- */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ---------- 4) الشريط الجانبي ---------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-item:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.nav-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.nav-count {
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.nav-item.is-active .nav-count {
+  color: var(--accent-strong);
+}
+
+/* الإحصائيات */
+.stats {
+  margin-top: auto;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.stats-title {
+  margin-bottom: var(--space-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: var(--text-muted);
+}
+
+.stat-row dd {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.progress {
+  height: 6px;
+  margin: var(--space-3) 0 var(--space-4);
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* ---------- 5) المساحة الرئيسية ---------- */
+.workspace {
+  width: 100%;
+  max-width: 760px;
+  padding: var(--space-6) var(--space-5) 64px;
+  margin: 0 auto;
+}
+
+.workspace-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.page-title {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+}
+
+.search {
+  flex: 0 1 240px;
+}
+
+/* ---------- 6) عناصر الإدخال والأزرار ---------- */
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input::placeholder {
+  color: var(--text-faint);
+}
+
+.input:hover {
+  border-color: var(--border-strong);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.input-lg {
+  padding: 12px 14px;
+  font-size: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--bg);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- 7) فورم الإضافة ---------- */
+.add-form {
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.add-row {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.add-options {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  max-width: 200px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-faint);
+}
+
+.form-error {
+  margin-top: var(--space-3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.notice {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border: 1px solid #fedf89;
+  border-radius: var(--radius-sm);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 14px;
+}
+
+/* ---------- 8) تابات الفلترة ---------- */
+.filter-tabs {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: 3px;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.tab {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+/* ---------- 9) قائمة المهام ---------- */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.15s;
+}
+
+.task:hover {
+  border-color: var(--border-strong);
+}
+
+.task-check {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.task.is-completed .task-title {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.task.is-completed {
+  background: var(--bg);
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* البادجات الصغيرة */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-high   { color: var(--danger);  background: var(--danger-soft);  border-color: #fecdca; }
+.badge-medium { color: var(--warning); background: var(--warning-soft); border-color: #fedf89; }
+.badge-low    { color: var(--text-muted); }
+.badge-done   { color: var(--success); background: #ecfdf3; border-color: #abefc6; }
+.badge-overdue{ color: var(--danger);  background: var(--danger-soft);  border-color: #fecdca; }
+
+.due {
+  color: var(--text-muted);
+}
+
+/* أزرار المهمة */
+.task-actions {
+  display: flex;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.link-btn {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.link-btn:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.link-btn.danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.link-btn.primary {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.link-btn.primary:hover {
+  background: var(--accent-soft);
+}
+
+/* وضع التعديل */
+.edit-input {
+  padding: 6px 10px;
+}
+
+/* ---------- 10) الحالة الفارغة ---------- */
+.empty-state {
+  padding: 56px var(--space-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto var(--space-4);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.empty-text {
+  max-width: 360px;
+  margin: var(--space-2) auto var(--space-4);
+  color: var(--text-muted);
+}
+
+/* ---------- 11) الموبايل والتابلت ---------- */
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  /* الشريط الجانبي يتحول لشريط علوي */
+  .sidebar {
+    position: static;
+    height: auto;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .side-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .nav-item {
+    width: auto;
+    gap: var(--space-2);
+    white-space: nowrap;
+  }
+
+  .stats {
+    margin-top: 0;
+    padding-top: var(--space-4);
+  }
+
+  .stats-list {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .stat-row {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .workspace {
+    padding: var(--space-5) var(--space-4) 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .workspace-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search {
+    flex: none;
+  }
+
+  .add-row {
+    flex-direction: column;
+  }
+
+  .add-options {
+    flex-direction: column;
+  }
+
+  .field {
+    max-width: none;
+  }
+
+  .filter-tabs {
+    display: flex;
+  }
+
+  .tab {
+    flex: 1;
+  }
+
+  .task {
+    flex-wrap: wrap;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* احترام إعدادات تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

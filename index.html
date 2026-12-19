@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow - a calm, simple to-do list that saves your tasks in your browser.">
+  <title>TaskFlow</title>
+
+  <!-- الخط من Google Fonts (لو مفيش إنترنت هيشتغل خط النظام تلقائيًا) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ملف التصميم -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== الشريط الجانبي: التنقل بين الفلاتر + الإحصائيات ===== -->
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span class="brand-name">TaskFlow</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Task views">
+        <button type="button" class="nav-item is-active" data-filter="all" aria-current="page">
+          <span class="nav-label">All tasks</span>
+          <span class="nav-count" id="nav-count-all">0</span>
+        </button>
+        <button type="button" class="nav-item" data-filter="active">
+          <span class="nav-label">Active</span>
+          <span class="nav-count" id="nav-count-active">0</span>
+        </button>
+        <button type="button" class="nav-item" data-filter="completed">
+          <span class="nav-label">Completed</span>
+          <span class="nav-count" id="nav-count-completed">0</span>
+        </button>
+      </nav>
+
+      <section class="stats" aria-label="Task statistics">
+        <h2 class="stats-title">Overview</h2>
+        <dl class="stats-list">
+          <div class="stat-row">
+            <dt>Total</dt>
+            <dd id="stat-total">0</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Remaining</dt>
+            <dd id="stat-remaining">0</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Completed</dt>
+            <dd id="stat-completed">0</dd>
+          </div>
+        </dl>
+        <div class="progress" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" id="clear-completed-btn">
+          Clear completed
+        </button>
+      </section>
+    </aside>
+
+    <!-- ===== المساحة الرئيسية ===== -->
+    <main class="workspace">
+
+      <header class="workspace-header">
+        <div>
+          <h1 class="page-title">My tasks</h1>
+          <p class="page-subtitle" id="summary-text">Nothing here yet.</p>
+        </div>
+
+        <div class="search">
+          <label for="search-input" class="visually-hidden">Search tasks</label>
+          <input type="search" id="search-input" class="input" placeholder="Search tasks…" autocomplete="off">
+        </div>
+      </header>
+
+      <!-- تنبيه لو الـ Local Storage مش شغال -->
+      <div class="notice" id="storage-notice" role="alert" hidden>
+        Your browser is blocking storage, so tasks will not be saved after you close this page.
+      </div>
+
+      <!-- فورم إضافة مهمة -->
+      <form class="add-form" id="task-form" novalidate>
+        <div class="add-row">
+          <label for="task-title" class="visually-hidden">Task title</label>
+          <input type="text" id="task-title" class="input input-lg" placeholder="What needs to be done?" maxlength="120" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Add task</button>
+        </div>
+
+        <div class="add-options">
+          <div class="field">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" class="input">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task-due">Due date <span class="optional">(optional)</span></label>
+            <input type="date" id="task-due" class="input">
+          </div>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+
+      <!-- تابات الفلترة (متزامنة مع الشريط الجانبي) -->
+      <div class="filter-tabs" role="group" aria-label="Filter tasks">
+        <button type="button" class="tab is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="tab" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="tab" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+
+      <!-- قائمة المهام -->
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+      <!-- الحالة الفارغة -->
+      <section class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <h2 class="empty-title" id="empty-title">No tasks yet</h2>
+        <p class="empty-text" id="empty-text">Add your first task above to get started.</p>
+        <button type="button" class="btn btn-secondary" id="reset-btn" hidden>Reset filters</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ملف الجافاسكريبت في آخر الصفحة -->
+  <script src="script.js"></script>
+</body>
+</html>
